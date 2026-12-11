@@ -18,6 +18,7 @@ import java.util.concurrent.ConcurrentHashMap;
 public class ChargeService {
 
     private final FaultInjector faultInjector;
+    private final WebhookSender webhookSender;
     private final Map<String, Charge> chargesByKey = new ConcurrentHashMap<>();
     private final Map<String, Charge> chargesById = new ConcurrentHashMap<>();
 
@@ -34,6 +35,7 @@ public class ChargeService {
                     status,
                     Instant.now());
             chargesById.put(charge.chargeId(), charge);
+            webhookSender.send(charge);
             return charge;
         });
     }

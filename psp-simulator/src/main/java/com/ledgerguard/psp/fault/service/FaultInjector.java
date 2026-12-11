@@ -22,9 +22,20 @@ public class FaultInjector {
                          @Value("${psp.faults.error-rate:0.0}") double errorRate,
                          @Value("${psp.faults.timeout-rate:0.0}") double timeoutRate,
                          @Value("${psp.faults.drop-rate:0.0}") double dropRate,
-                         @Value("${psp.faults.decline-rate:0.0}") double declineRate) {
-        this.config = new AtomicReference<>(
-                new FaultConfig(delayRate, errorRate, timeoutRate, dropRate, declineRate));
+                         @Value("${psp.faults.decline-rate:0.0}") double declineRate,
+                         @Value("${psp.faults.webhook-duplicate-rate:0.0}") double webhookDuplicateRate,
+                         @Value("${psp.faults.webhook-late-rate:0.0}") double webhookLateRate) {
+        this.config = new AtomicReference<>(new FaultConfig(
+                delayRate, errorRate, timeoutRate, dropRate, declineRate,
+                webhookDuplicateRate, webhookLateRate));
+    }
+
+    public boolean shouldDuplicateWebhook() {
+        return roll(config.get().webhookDuplicateRate());
+    }
+
+    public boolean shouldDelayWebhook() {
+        return roll(config.get().webhookLateRate());
     }
 
     public FaultConfig get() {
