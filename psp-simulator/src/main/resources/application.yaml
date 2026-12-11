@@ -6,15 +6,15 @@ spring:
   threads:
     virtual:
       enabled: true
-  psp:
-    faults:
-      delay-rate: 0.0
-      error-rate: 0.0
-      timeout-rate: 0.0
-      drop-rate: 0.0
-      decline-rate: 0.0
-      webhook-duplicate-rate: 0.0
-      webhook-late-rate: 0.0
-    webhook:
-      url: ${PSP_WEBHOOK_URL:http://localhost:8080/webhooks/psp}
-      secret: ${PSP_WEBHOOK_SECRET:dev-webhook-secret}
+psp:
+  faults:
+    delay-rate: 0.0
+    error-rate: 0.0
+    timeout-rate: 0.0
+    drop-rate: 0.0
+    decline-rate: 0.0
+    webhook-duplicate-rate: 0.0
+    webhook-late-rate: 0.0
+  webhook:
+    url: ${PSP_WEBHOOK_URL:http://localhost:8080/webhooks/psp}
+    secret: ${PSP_WEBHOOK_SECRET:dev-webhook-secret}
