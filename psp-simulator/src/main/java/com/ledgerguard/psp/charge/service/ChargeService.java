@@ -10,6 +10,7 @@ import com.ledgerguard.psp.fault.service.FaultInjector;
 import com.ledgerguard.psp.webhook.service.WebhookSender;
 
 import java.time.Instant;
+import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
@@ -47,5 +48,10 @@ public class ChargeService {
             throw new ChargeNotFoundException(chargeId);
         }
         return charge;
+    }
+
+    // Read-only snapshot of every charge, for the settlement file.
+    public List<Charge> all() {
+        return List.copyOf(chargesById.values());
     }
 }
